@@ -1,0 +1,53 @@
+{% comment %}
+File icon partial template
+Usage: {% include 'documents/partials/file_icon.html' with file_type='pdf' size='large' %}
+{% endcomment %}
+
+<div class="file-icon {{ file_type }} size-{{ size|default:'small' }}">
+    {% if file_type == 'pdf' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+        </svg>
+    {% elif file_type == 'doc' or file_type == 'docx' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+        </svg>
+    {% elif file_type == 'xls' or file_type == 'xlsx' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" clip-rule="evenodd" />
+        </svg>
+    {% elif file_type == 'ppt' or file_type == 'pptx' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+        </svg>
+    {% elif file_type == 'jpg' or file_type == 'jpeg' or file_type == 'png' or file_type == 'gif' or file_type == 'bmp' or file_type == 'tiff' or file_type == 'svg' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+        </svg>
+    {% elif file_type == 'mp4' or file_type == 'avi' or file_type == 'mov' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" clip-rule="evenodd" />
+        </svg>
+    {% elif file_type == 'mp3' or file_type == 'wav' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM15.657 6.343a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-1.929 3.657 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-.995-.102-1.951-.343-2.657a1 1 0 010-1.414z" clip-rule="evenodd" />
+        </svg>
+    {% elif file_type == 'zip' or file_type == 'rar' or file_type == '7z' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01.293.707V12a1 1 0 01-.293.707L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-2a1 1 0 01.293-.707L5.586 11 3.293 8.707A1 1 0 013 8V4zm8-1a1 1 0 011-1h4a1 1 0 110 2h-1.586l-2.293 2.293a1 1 0 00-.293.707V12a1 1 0 00.293.707L13.586 15H12a1 1 0 100 2h4a1 1 0 001-1v-2a1 1 0 00-.293-.707L14.414 11l2.293-2.293A1 1 0 0017 8V4a1 1 0 00-1-1h-4z" clip-rule="evenodd" />
+        </svg>
+    {% elif file_type == 'txt' or file_type == 'rtf' or file_type == 'csv' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+        </svg>
+    {% elif file_type == 'dwg' or file_type == 'dxf' %}
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M3 4a1 1 0 000 2v9a2 2 0 002 2h1a1 1 0 000-2H5V6a1 1 0 01-1-1V4a1 1 0 01-1-1zm3 1h3a1 1 0 010 2H6a1 1 0 010-2zm0 3h6a1 1 0 010 2H6a1 1 0 010-2zm0 3h6a1 1 0 010 2H6a1 1 0 010-2zm8-6a1 1 0 000 2v9a2 2 0 01-2 2h-1a1 1 0 000-2h1V6a1 1 0 011-1V4a1 1 0 011-1z" clip-rule="evenodd" />
+        </svg>
+    {% else %}
+        <!-- Default file icon -->
+        <svg fill="currentColor" viewBox="0 0 20 20" class="w-full h-full">
+            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd" />
+        </svg>
+    {% endif %}
+</div>

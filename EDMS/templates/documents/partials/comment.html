@@ -1,0 +1,94 @@
+{% comment %}
+Comment partial template for displaying document comments
+{% endcomment %}
+
+<div class="comment {% if comment.parent %}reply{% endif %}" data-comment-id="{{ comment.id }}">
+    <div class="flex space-x-3">
+        <div class="flex-shrink-0">
+            <img class="h-8 w-8 rounded-full" 
+                 src="https://ui-avatars.com/api/?name={{ comment.author.get_full_name|default:comment.author.username }}&background=6366f1&color=fff" 
+                 alt="{{ comment.author.get_full_name|default:comment.author.username }}">
+        </div>
+        <div class="flex-1">
+            <div class="bg-gray-50 rounded-lg px-4 py-2">
+                <div class="flex items-center justify-between mb-1">
+                    <h4 class="text-sm font-medium text-gray-900">
+                        {{ comment.author.get_full_name|default:comment.author.username }}
+                    </h4>
+                    <time class="text-xs text-gray-500" datetime="{{ comment.created_at|date:'c' }}">
+                        {{ comment.created_at|timesince }} ago
+                    </time>
+                </div>
+                <div class="comment-content text-sm text-gray-700">
+                    {{ comment.content|linebreaks }}
+                </div>
+                
+                <!-- Mentions -->
+                {% if comment.mentions.exists %}
+                <div class="mt-2">
+                    <div class="flex flex-wrap gap-1">
+                        {% for mentioned_user in comment.mentions.all %}
+                            <span class="mention">@{{ mentioned_user.username }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Comment Actions -->
+            <div class="flex items-center space-x-4 mt-2 text-xs text-gray-500">
+                <button type="button" class="hover:text-gray-700" onclick="showReplyForm({{ comment.id }})">
+                    Reply
+                </button>
+                
+                {% if comment.author == user %}
+                    <button type="button" class="hover:text-gray-700" onclick="editComment({{ comment.id }})">
+                        Edit
+                    </button>
+                    <button type="button" class="hover:text-red-600" onclick="deleteComment({{ comment.id }})">
+                        Delete
+                    </button>
+                {% endif %}
+                
+                {% if not comment.is_resolved and comment.parent is None %}
+                    <button type="button" class="hover:text-green-600" onclick="resolveComment({{ comment.id }})">
+                        Mark as Resolved
+                    </button>
+                {% endif %}
+            </div>
+            
+            <!-- Reply Form (Hidden by default) -->
+            <div id="reply-form-{{ comment.id }}" class="hidden mt-3">
+                <form onsubmit="submitReply(event, {{ comment.id }})">
+                    <div class="flex space-x-3">
+                        <div class="flex-shrink-0">
+                            <img class="h-6 w-6 rounded-full" 
+                                 src="https://ui-avatars.com/api/?name={{ user.get_full_name|default:user.username }}&background=6366f1&color=fff" 
+                                 alt="{{ user.get_full_name|default:user.username }}">
+                        </div>
+                        <div class="flex-1">
+                            <textarea name="content" rows="2" class="form-textarea text-sm" placeholder="Write a reply..." required></textarea>
+                            <div class="mt-2 flex justify-end space-x-2">
+                                <button type="button" class="btn-secondary btn-sm" onclick="hideReplyForm({{ comment.id }})">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="btn-primary btn-sm">
+                                    Reply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Replies -->
+            {% if comment.replies.exists %}
+                <div class="mt-4 space-y-4">
+                    {% for reply in comment.replies.all %}
+                        {% include 'documents/partials/comment.html' with comment=reply %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

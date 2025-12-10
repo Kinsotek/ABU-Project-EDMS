@@ -1,0 +1,66 @@
+<!-- Modern Centered Header Component -->
+<header class="bg-white shadow dark:bg-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <!-- Logo and Brand -->
+      <div class="flex items-center">
+        <a href="{% url 'users:homepage' %}" class="flex-shrink-0 flex items-center hover:opacity-80 transition-opacity duration-200">
+          <div class="bg-gradient-to-r from-blue-500 to-yellow-600 p-1 rounded-lg">
+            <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <span class="ml-2 text-xl font-bold text-gray-900 dark:text-white">EDMS</span>
+        </a>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex md:items-center md:space-x-8">
+        <a href="{% url 'users:dashboard' %}" 
+           class="{% if request.resolver_match.url_name == 'dashboard' %}text-primary-600 dark:text-primary-400 border-b-2 border-primary-500{% else %}text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white{% endif %} px-1 pt-1 text-sm font-medium transition-colors duration-200">
+          Dashboard
+        </a>
+        <a href="{% url 'documents:list' %}" 
+           class="{% if 'document' in request.resolver_match.url_name %}text-primary-600 dark:text-primary-400 border-b-2 border-primary-500{% else %}text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white{% endif %} px-1 pt-1 text-sm font-medium transition-colors duration-200">
+          Documents
+        </a>
+        <a href="{% url 'documents:upload' %}" 
+           class="{% if request.resolver_match.url_name == 'upload' %}text-primary-600 dark:text-primary-400 border-b-2 border-primary-500{% else %}text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white{% endif %} px-1 pt-1 text-sm font-medium transition-colors duration-200">
+          Upload
+        </a>
+        <a href="{% url 'search:search_page' %}" 
+           class="{% if 'search' in request.resolver_match.url_name %}text-primary-600 dark:text-primary-400 border-b-2 border-primary-500{% else %}text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white{% endif %} px-1 pt-1 text-sm font-medium transition-colors duration-200">
+          Search
+        </a>
+      </nav>
+      
+      <!-- User Menu -->
+      <div class="flex items-center">
+        <!-- Mobile menu button -->
+        <button type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700" onclick="toggleMobileSidebar()">
+          <span class="sr-only">Open main menu</span>
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        
+        <!-- User Profile Dropdown -->
+        <div class="ml-3 relative">
+          <div>
+            <button type="button" class="flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
+              {% if user.userprofile.avatar %}
+                <img class="h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-700" src="{{ user.userprofile.avatar.url }}" alt="{{ user.get_full_name }}">
+              {% else %}
+                <span class="inline-block h-8 w-8 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 overflow-hidden ring-2 ring-white dark:ring-gray-700">
+                  <svg class="h-full w-full text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                  </svg>
+                </span>
+              {% endif %}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

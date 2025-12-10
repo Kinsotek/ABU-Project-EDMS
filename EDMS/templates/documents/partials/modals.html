@@ -1,0 +1,631 @@
+{% comment %}
+Modal components for enhanced document management
+{% endcomment %}
+
+<!-- Create Folder Modal -->
+<div id="create-folder-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Create New Folder</h3>
+            <form id="create-folder-form">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div>
+                        <label for="folder-name" class="block text-sm font-medium text-gray-700">Folder Name</label>
+                        <input type="text" id="folder-name" name="name" class="form-input mt-1" required>
+                    </div>
+                    
+                    <div>
+                        <label for="folder-description" class="block text-sm font-medium text-gray-700">Description (Optional)</label>
+                        <textarea id="folder-description" name="description" rows="2" class="form-textarea mt-1"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="folder-parent" class="block text-sm font-medium text-gray-700">Parent Folder</label>
+                        <select id="folder-parent" name="parent" class="form-select mt-1">
+                            <option value="">Root Folder</option>
+                            <!-- Folder options will be populated dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="folder-color" class="block text-sm font-medium text-gray-700">Color</label>
+                        <div class="flex space-x-2 mt-1">
+                            <input type="color" id="folder-color" name="color" value="#6B7280" class="h-8 w-16 border border-gray-300 rounded">
+                            <input type="text" id="folder-color-hex" value="#6B7280" class="form-input flex-1" placeholder="#6B7280">
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3 mt-6">
+                        <button type="button" class="btn-secondary" onclick="closeCreateFolderModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Create Folder</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bulk Actions Modal -->
+<div id="bulk-actions-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Bulk Actions</h3>
+            <div class="space-y-3">
+                <button type="button" class="w-full btn-secondary justify-start" onclick="bulkMoveToFolder()">
+                    <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                    </svg>
+                    Move to Folder
+                </button>
+                
+                <button type="button" class="w-full btn-secondary justify-start" onclick="bulkMoveToCategory()">
+                    <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                    </svg>
+                    Move to Category
+                </button>
+                
+                <button type="button" class="w-full btn-secondary justify-start" onclick="bulkAddTags()">
+                    <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                    </svg>
+                    Add Tags
+                </button>
+                
+                <button type="button" class="w-full btn-secondary justify-start" onclick="bulkRemoveTags()">
+                    <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                    </svg>
+                    Remove Tags
+                </button>
+                
+                <button type="button" class="w-full btn-secondary justify-start" onclick="bulkChangeStatus()">
+                    <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Change Status
+                </button>
+                
+                <button type="button" class="w-full btn-danger justify-start" onclick="bulkDelete()">
+                    <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    Delete Documents
+                </button>
+            </div>
+            
+            <div class="flex justify-end mt-6">
+                <button type="button" class="btn-secondary" onclick="closeBulkActionsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Move to Folder Modal -->
+<div id="move-folder-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Move to Folder</h3>
+            <form id="move-folder-form">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div>
+                        <label for="target-folder" class="block text-sm font-medium text-gray-700">Select Folder</label>
+                        <select id="target-folder" name="folder_id" class="form-select mt-1" required>
+                            <option value="">Root Folder</option>
+                            <!-- Folder options will be populated dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" class="btn-secondary" onclick="closeMoveToFolderModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Move</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Move to Category Modal -->
+<div id="move-category-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Move to Category</h3>
+            <form id="move-category-form">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div>
+                        <label for="target-category" class="block text-sm font-medium text-gray-700">Select Category</label>
+                        <select id="target-category" name="category_id" class="form-select mt-1" required>
+                            <option value="">Select a category</option>
+                            {% for category in categories %}
+                                <option value="{{ category.id }}">{{ category.get_full_path }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" class="btn-secondary" onclick="closeMoveToCategoryModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Move</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Tags Modal -->
+<div id="add-tags-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Add Tags</h3>
+            <form id="add-tags-form">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div>
+                        <label for="selected-tags" class="block text-sm font-medium text-gray-700">Select Tags</label>
+                        <select id="selected-tags" name="tag_ids" multiple class="form-select mt-1" size="6">
+                            {% for tag in tags %}
+                                <option value="{{ tag.id }}">{{ tag.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <p class="text-sm text-gray-500 mt-1">Hold Ctrl/Cmd to select multiple tags</p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" class="btn-secondary" onclick="closeAddTagsModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Tags</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Change Status Modal -->
+<div id="change-status-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Change Status</h3>
+            <form id="change-status-form">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div>
+                        <label for="new-status" class="block text-sm font-medium text-gray-700">New Status</label>
+                        <select id="new-status" name="status" class="form-select mt-1" required>
+                            {% for status_code, status_name in status_choices %}
+                                <option value="{{ status_code }}">{{ status_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" class="btn-secondary" onclick="closeChangeStatusModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Change Status</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Document Actions Menu -->
+<div id="document-actions-menu" class="fixed bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl py-2 z-50 hidden min-w-48" tabindex="-1">
+    <button type="button" class="flex items-center w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-700" onclick="viewDocument()">
+        <svg class="w-4 h-4 mr-3 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+        View Details
+    </button>
+    
+    <button type="button" class="flex items-center w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-700" onclick="downloadDocument()">
+        <svg class="w-4 h-4 mr-3 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        Download
+    </button>
+    
+    <button type="button" class="flex items-center w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-700" onclick="toggleBookmarkFromMenu()">
+        <svg class="w-4 h-4 mr-3 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+        </svg>
+        Bookmark
+    </button>
+    
+    <button type="button" class="flex items-center w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-700" onclick="shareDocument()">
+        <svg class="w-4 h-4 mr-3 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 0a3.001 3.001 0 000 2.684m0-2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3.001 3.001 0 105.368-2.684 3.001 3.001 0 00-5.368 2.684zm0 9.316a3.001 3.001 0 105.368 2.684 3.001 3.001 0 00-5.368-2.684z" />
+        </svg>
+        Share
+    </button>
+    
+    <div class="border-t border-gray-200 dark:border-gray-600 my-1"></div>
+    
+    <button type="button" class="flex items-center w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-700" onclick="moveDocument()">
+        <svg class="w-4 h-4 mr-3 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+        </svg>
+        Move to Folder
+    </button>
+    
+    <button type="button" class="flex items-center w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:bg-gray-100 dark:focus:bg-gray-700" onclick="copyDocument()">
+        <svg class="w-4 h-4 mr-3 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12V9a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2h-8a2 2 0 01-2-2z" />
+        </svg>
+        Make Copy
+    </button>
+    
+    <div class="border-t border-gray-200 dark:border-gray-600 my-1"></div>
+    
+    <button type="button" class="flex items-center w-full text-left px-4 py-2 text-sm text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors focus:outline-none focus:bg-red-50 dark:focus:bg-red-900/20" onclick="deleteDocument()">
+        <svg class="w-4 h-4 mr-3 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+        Delete
+    </button>
+</div>
+
+<script>
+// Modal Management Functions
+let currentDocumentId = null;
+
+function showCreateFolderModal() {
+    document.getElementById('create-folder-modal').classList.remove('hidden');
+}
+
+function closeCreateFolderModal() {
+    document.getElementById('create-folder-modal').classList.add('hidden');
+    document.getElementById('create-folder-form').reset();
+}
+
+function showBulkActionsModal() {
+    if (documentManager.selectedDocuments.size === 0) {
+        documentManager.showNotification('Please select documents first', 'warning');
+        return;
+    }
+    document.getElementById('bulk-actions-modal').classList.remove('hidden');
+}
+
+function closeBulkActionsModal() {
+    document.getElementById('bulk-actions-modal').classList.add('hidden');
+}
+
+function showMoveToFolderModal() {
+    document.getElementById('move-folder-modal').classList.remove('hidden');
+}
+
+function closeMoveToFolderModal() {
+    document.getElementById('move-folder-modal').classList.add('hidden');
+}
+
+function showMoveToCategoryModal() {
+    document.getElementById('move-category-modal').classList.remove('hidden');
+}
+
+function closeMoveToCategoryModal() {
+    document.getElementById('move-category-modal').classList.add('hidden');
+}
+
+function showAddTagsModal() {
+    document.getElementById('add-tags-modal').classList.remove('hidden');
+}
+
+function closeAddTagsModal() {
+    document.getElementById('add-tags-modal').classList.add('hidden');
+}
+
+function showChangeStatusModal() {
+    document.getElementById('change-status-modal').classList.remove('hidden');
+}
+
+function closeChangeStatusModal() {
+    document.getElementById('change-status-modal').classList.add('hidden');
+}
+
+// This function is now implemented in documents-enhanced.js
+
+// Bulk Action Functions
+function bulkMoveToFolder() {
+    closeBulkActionsModal();
+    showMoveToFolderModal();
+}
+
+function bulkMoveToCategory() {
+    closeBulkActionsModal();
+    showMoveToCategoryModal();
+}
+
+function bulkAddTags() {
+    closeBulkActionsModal();
+    showAddTagsModal();
+}
+
+function bulkRemoveTags() {
+    closeBulkActionsModal();
+    // Similar to add tags but for removal
+    showAddTagsModal();
+}
+
+function bulkChangeStatus() {
+    closeBulkActionsModal();
+    showChangeStatusModal();
+}
+
+function bulkDelete() {
+    closeBulkActionsModal();
+    
+    if (!confirm(`Are you sure you want to delete ${documentManager.selectedDocuments.size} selected documents? This action cannot be undone.`)) {
+        return;
+    }
+    
+    // Implement bulk delete
+    console.log('Bulk delete:', Array.from(documentManager.selectedDocuments));
+}
+
+// Document Action Functions
+function viewDocument() {
+    if (currentDocumentId) {
+        window.location.href = `/documents/${currentDocumentId}/`;
+    }
+    document.getElementById('document-actions-menu').classList.add('hidden');
+}
+
+function downloadDocument() {
+    if (currentDocumentId) {
+        // Find the document element and get the download URL
+        const documentCard = document.querySelector(`[data-document-id="${currentDocumentId}"]`).closest('.document-card');
+        const downloadLink = documentCard.querySelector('a[href*="/media/"], a[href*="documents/"], a[target="_blank"]');
+        if (downloadLink) {
+            // Track download
+            trackDownload(currentDocumentId);
+            window.open(downloadLink.href, '_blank');
+        } else {
+            documentManager.showNotification('No file available for download', 'warning');
+        }
+    }
+    document.getElementById('document-actions-menu').classList.add('hidden');
+}
+
+function shareDocument() {
+    if (currentDocumentId) {
+        documentManager.createShareLink(currentDocumentId);
+    }
+    document.getElementById('document-actions-menu').classList.add('hidden');
+}
+
+function moveDocument() {
+    if (currentDocumentId) {
+        // Add the document to selection and show move modal
+        documentManager.selectedDocuments.clear();
+        documentManager.selectedDocuments.add(currentDocumentId.toString());
+        showMoveToFolderModal();
+    }
+    document.getElementById('document-actions-menu').classList.add('hidden');
+}
+
+async function copyDocument() {
+    if (currentDocumentId) {
+        try {
+            const response = await fetch(`/documents/ajax/copy/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': documentManager.getCSRFToken(),
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ document_id: currentDocumentId }),
+            });
+
+            const data = await response.json();
+            
+            if (response.ok) {
+                documentManager.showNotification('Document copied successfully', 'success');
+                setTimeout(() => window.location.reload(), 1000);
+            } else {
+                documentManager.showNotification(data.error || 'Failed to copy document', 'error');
+            }
+        } catch (error) {
+            console.error('Copy document error:', error);
+            documentManager.showNotification('Failed to copy document', 'error');
+        }
+    }
+    document.getElementById('document-actions-menu').classList.add('hidden');
+}
+
+function toggleBookmarkFromMenu() {
+    if (currentDocumentId) {
+        documentManager.toggleBookmark(currentDocumentId);
+    }
+    document.getElementById('document-actions-menu').classList.add('hidden');
+}
+
+async function deleteDocument() {
+    if (currentDocumentId) {
+        // Get document title for confirmation
+        const documentCard = document.querySelector(`[data-document-id="${currentDocumentId}"]`).closest('.document-card');
+        let documentTitle = 'this document';
+        
+        if (documentCard) {
+            const documentTitleElement = documentCard.querySelector('h3 a') || documentCard.querySelector('h3');
+            if (documentTitleElement) {
+                documentTitle = documentTitleElement.textContent.trim() || 'this document';
+            }
+        }
+        
+        // Use the custom delete confirmation dialog
+        if (typeof window.showDeleteConfirmationDialog === 'function') {
+            showDeleteConfirmationDialog(currentDocumentId, documentTitle);
+        } else {
+            // Fallback to browser confirm if custom dialog is not available
+            if (confirm(`Are you sure you want to delete "${documentTitle}"? This action cannot be undone.`)) {
+                // Use the performDelete function if available
+                if (typeof window.performDelete === 'function') {
+                    performDelete(currentDocumentId);
+                } else {
+                    // Direct implementation as fallback
+                    fetch(`/documents/ajax/delete/${currentDocumentId}/`, {
+                        method: 'DELETE',
+                        headers: {
+                            'X-CSRFToken': documentManager.getCSRFToken(),
+                        },
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            documentManager.showNotification('Document deleted successfully', 'success');
+                            // Remove the document card from the UI
+                            if (documentCard) {
+                                documentCard.style.transition = 'all 0.3s ease';
+                                documentCard.style.transform = 'scale(0)';
+                                documentCard.style.opacity = '0';
+                                setTimeout(() => {
+                                    documentCard.remove();
+                                    // Update document count if displayed
+                                    const countElements = document.querySelectorAll('[data-document-count]');
+                                    countElements.forEach(el => {
+                                        const currentCount = parseInt(el.textContent) || 0;
+                                        el.textContent = Math.max(0, currentCount - 1);
+                                    });
+                                }, 300);
+                            }
+                        } else {
+                            return response.json().then(data => {
+                                throw new Error(data.error || 'Failed to delete document');
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Delete document error:', error);
+                        documentManager.showNotification(error.message || 'Failed to delete document', 'error');
+                    });
+                }
+            }
+        }
+    }
+    document.getElementById('document-actions-menu').classList.add('hidden');
+}
+
+// Show delete confirmation dialog (this function should already exist in documents-enhanced.js)
+// If not, we'll define it here as well
+function showDeleteConfirmationDialog(documentId, documentTitle) {
+    // Check if this function exists in the main JS file
+    if (typeof window.showDeleteConfirmationDialog === 'function') {
+        window.showDeleteConfirmationDialog(documentId, documentTitle);
+        return;
+    }
+    
+    // Fallback implementation
+    if (confirm(`Are you sure you want to delete "${documentTitle}"? This action cannot be undone.`)) {
+        performDelete(documentId);
+    }
+}
+
+// Perform delete (this function should already exist in the main JS file)
+// If not, we'll define it here as well
+function performDelete(documentId) {
+    // Check if this function exists in the main JS file
+    if (typeof window.performDelete === 'function') {
+        window.performDelete(documentId);
+        return;
+    }
+    
+    // Fallback implementation
+    fetch(`/documents/ajax/delete/${documentId}/`, {
+        method: 'DELETE',
+        headers: {
+            'X-CSRFToken': documentManager.getCSRFToken(),
+        },
+    })
+    .then(response => {
+        if (response.ok) {
+            documentManager.showNotification('Document deleted successfully', 'success');
+            // Remove the document card from the UI
+            const documentCard = document.querySelector(`[data-document-id="${documentId}"]`).closest('.document-card');
+            if (documentCard) {
+                documentCard.style.transition = 'all 0.3s ease';
+                documentCard.style.transform = 'scale(0)';
+                documentCard.style.opacity = '0';
+                setTimeout(() => {
+                    documentCard.remove();
+                    // Update document count if displayed
+                    const countElements = document.querySelectorAll('[data-document-count]');
+                    countElements.forEach(el => {
+                        const currentCount = parseInt(el.textContent) || 0;
+                        el.textContent = Math.max(0, currentCount - 1);
+                    });
+                }, 300);
+            }
+        } else {
+            return response.json().then(data => {
+                throw new Error(data.error || 'Failed to delete document');
+            });
+        }
+    })
+    .catch(error => {
+        console.error('Delete document error:', error);
+        documentManager.showNotification(error.message || 'Failed to delete document', 'error');
+    });
+}
+
+// Form Handlers
+document.getElementById('create-folder-form')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    try {
+        const response = await fetch('/api/v1/folders/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': documentManager.getCSRFToken(),
+            },
+            body: formData
+        });
+        
+        if (response.ok) {
+            documentManager.showNotification('Folder created successfully', 'success');
+            closeCreateFolderModal();
+            setTimeout(() => window.location.reload(), 1000);
+        } else {
+            const data = await response.json();
+            documentManager.showNotification(data.error || 'Failed to create folder', 'error');
+        }
+    } catch (error) {
+        console.error('Create folder error:', error);
+        documentManager.showNotification('Failed to create folder', 'error');
+    }
+});
+
+// Color picker synchronization
+document.getElementById('folder-color')?.addEventListener('change', function(e) {
+    document.getElementById('folder-color-hex').value = e.target.value;
+});
+
+document.getElementById('folder-color-hex')?.addEventListener('change', function(e) {
+    document.getElementById('folder-color').value = e.target.value;
+});
+
+// Close modals when clicking outside
+document.addEventListener('click', function(e) {
+    const modals = document.querySelectorAll('.fixed.inset-0');
+    modals.forEach(modal => {
+        if (e.target === modal) {
+            modal.classList.add('hidden');
+        }
+    });
+});
+
+// Escape key to close modals
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const visibleModals = document.querySelectorAll('.fixed.inset-0:not(.hidden)');
+        visibleModals.forEach(modal => {
+            modal.classList.add('hidden');
+        });
+        
+        // Also close document actions menu
+        document.getElementById('document-actions-menu').classList.add('hidden');
+    }
+});
+</script>

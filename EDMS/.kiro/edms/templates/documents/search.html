@@ -1,0 +1,642 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Documents - EDMS{% endblock %}
+
+{% block extra_css %}
+<style>
+    .search-suggestion {
+        @apply px-4 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-200 last:border-b-0;
+    }
+    .search-suggestion:hover {
+        background-color: #f3f4f6;
+    }
+    .filter-section {
+        @apply mb-4 p-4 bg-gray-50 rounded-lg;
+    }
+    .search-result-item {
+        @apply p-4 border border-gray-200 rounded-lg mb-4 hover:shadow-md transition-shadow;
+    }
+    .search-highlight {
+        @apply bg-yellow-200 font-semibold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-6">
+    <!-- Search Header -->
+    <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Search Documents</h1>
+        <p class="text-gray-600">Find documents using keywords, filters, and advanced search options</p>
+    </div>
+
+    <!-- Advanced Search Form -->
+    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <form id="search-form" method="GET" action="{% url 'documents:search' %}">
+            <!-- Main Search Input -->
+            <div class="mb-4 relative">
+                <label for="search-query" class="block text-sm font-medium text-gray-700 mb-2">
+                    Search Query
+                </label>
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="search-query" 
+                        name="q" 
+                        value="{{ request.GET.q }}"
+                        placeholder="Enter keywords, document title, or content..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        autocomplete="off"
+                    >
+                    <div id="search-suggestions" class="absolute z-10 w-full bg-white border border-gray-300 rounded-lg shadow-lg mt-1 hidden">
+                        <!-- Auto-complete suggestions will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Options -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <!-- Category Filter -->
+                <div>
+                    <label for="category" class="block text-sm font-medium text-gray-700 mb-2">
+                        Category
+                    </label>
+                    <select id="category" name="category" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">All Categories</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}" {% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- File Type Filter -->
+                <div>
+                    <label for="file_type" class="block text-sm font-medium text-gray-700 mb-2">
+                        File Type
+                    </label>
+                    <select id="file_type" name="file_type" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">All Types</option>
+                        <option value="pdf" {% if request.GET.file_type == 'pdf' %}selected{% endif %}>PDF</option>
+                        <option value="doc" {% if request.GET.file_type == 'doc' %}selected{% endif %}>Word Document</option>
+                        <option value="docx" {% if request.GET.file_type == 'docx' %}selected{% endif %}>Word Document (DOCX)</option>
+                        <option value="txt" {% if request.GET.file_type == 'txt' %}selected{% endif %}>Text File</option>
+                        <option value="xlsx" {% if request.GET.file_type == 'xlsx' %}selected{% endif %}>Excel</option>
+                        <option value="pptx" {% if request.GET.file_type == 'pptx' %}selected{% endif %}>PowerPoint</option>
+                    </select>
+                </div>
+
+                <!-- Date Range -->
+                <div>
+                    <label for="date_from" class="block text-sm font-medium text-gray-700 mb-2">
+                        Date From
+                    </label>
+                    <input 
+                        type="date" 
+                        id="date_from" 
+                        name="date_from" 
+                        value="{{ request.GET.date_from }}"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    >
+                </div>
+
+                <div>
+                    <label for="date_to" class="block text-sm font-medium text-gray-700 mb-2">
+                        Date To
+                    </label>
+                    <input 
+                        type="date" 
+                        id="date_to" 
+                        name="date_to" 
+                        value="{{ request.GET.date_to }}"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    >
+                </div>
+            </div>
+
+            <!-- Tags Filter -->
+            <div class="mb-4">
+                <label for="tags" class="block text-sm font-medium text-gray-700 mb-2">
+                    Tags
+                </label>
+                <input 
+                    type="text" 
+                    id="tags" 
+                    name="tags" 
+                    value="{{ request.GET.tags }}"
+                    placeholder="Enter tags separated by commas..."
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                >
+            </div>
+
+            <!-- Author Filter -->
+            <div class="mb-4">
+                <label for="author" class="block text-sm font-medium text-gray-700 mb-2">
+                    Author
+                </label>
+                <select id="author" name="author" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    <option value="">All Authors</option>
+                    {% for author in authors %}
+                        <option value="{{ author.id }}" {% if request.GET.author == author.id|stringformat:"s" %}selected{% endif %}>
+                            {{ author.get_full_name|default:author.username }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Search Actions -->
+            <div class="flex flex-wrap gap-3">
+                <button 
+                    type="submit" 
+                    class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+                >
+                    <i class="fas fa-search mr-2"></i>Search
+                </button>
+                <button 
+                    type="button" 
+                    id="clear-filters" 
+                    class="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors"
+                >
+                    <i class="fas fa-times mr-2"></i>Clear Filters
+                </button>
+                <button 
+                    type="button" 
+                    id="save-search" 
+                    class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors"
+                >
+                    <i class="fas fa-bookmark mr-2"></i>Save Search
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Saved Searches -->
+    {% if saved_searches %}
+    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Saved Searches</h3>
+        <div class="flex flex-wrap gap-2">
+            {% for saved_search in saved_searches %}
+                <button 
+                    class="saved-search-btn px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200 transition-colors"
+                    data-search-params="{{ saved_search.search_params }}"
+                >
+                    {{ saved_search.name }}
+                </button>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Search Results -->
+    {% if request.GET.q or request.GET.category or request.GET.file_type %}
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <!-- Results Header -->
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h2 class="text-xl font-semibold text-gray-900">Search Results</h2>
+                {% if documents %}
+                    <p class="text-gray-600">
+                        Showing {{ documents.start_index }}-{{ documents.end_index }} of {{ documents.paginator.count }} results
+                        {% if request.GET.q %}for "{{ request.GET.q }}"{% endif %}
+                    </p>
+                {% endif %}
+            </div>
+            
+            <!-- Sort Options -->
+            <div class="flex items-center space-x-4">
+                <label for="sort" class="text-sm font-medium text-gray-700">Sort by:</label>
+                <select id="sort" name="sort" class="px-3 py-1 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500">
+                    <option value="relevance" {% if request.GET.sort == 'relevance' %}selected{% endif %}>Relevance</option>
+                    <option value="date_desc" {% if request.GET.sort == 'date_desc' %}selected{% endif %}>Date (Newest)</option>
+                    <option value="date_asc" {% if request.GET.sort == 'date_asc' %}selected{% endif %}>Date (Oldest)</option>
+                    <option value="title_asc" {% if request.GET.sort == 'title_asc' %}selected{% endif %}>Title (A-Z)</option>
+                    <option value="title_desc" {% if request.GET.sort == 'title_desc' %}selected{% endif %}>Title (Z-A)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Results List -->
+        {% if documents %}
+            <div id="search-results">
+                {% for document in documents %}
+                    <div class="search-result-item">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-blue-600 hover:text-blue-800">
+                                    <a href="{% url 'documents:detail' document.id %}">
+                                        {{ document.title|default:document.file.name }}
+                                    </a>
+                                </h3>
+                                
+                                <div class="flex items-center space-x-4 text-sm text-gray-600 mt-1">
+                                    <span><i class="fas fa-file mr-1"></i>{{ document.file_type|upper }}</span>
+                                    <span><i class="fas fa-calendar mr-1"></i>{{ document.created_at|date:"M d, Y" }}</span>
+                                    <span><i class="fas fa-user mr-1"></i>{{ document.uploaded_by.get_full_name|default:document.uploaded_by.username }}</span>
+                                    {% if document.category %}
+                                        <span><i class="fas fa-folder mr-1"></i>{{ document.category.name }}</span>
+                                    {% endif %}
+                                </div>
+
+                                {% if document.description %}
+                                    <p class="text-gray-700 mt-2">{{ document.description|truncatewords:30 }}</p>
+                                {% endif %}
+
+                                {% if document.tags.all %}
+                                    <div class="flex flex-wrap gap-1 mt-2">
+                                        {% for tag in document.tags.all %}
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">
+                                                {{ tag.name }}
+                                            </span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+
+                                <!-- Search snippet if available -->
+                                {% if document.search_snippet %}
+                                    <div class="mt-2 p-2 bg-yellow-50 border-l-4 border-yellow-400">
+                                        <p class="text-sm text-gray-700">{{ document.search_snippet|safe }}</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="flex flex-col space-y-2 ml-4">
+                                <a 
+                                    href="{% url 'documents:detail' document.id %}" 
+                                    class="px-3 py-1 bg-blue-600 text-white text-sm rounded hover:bg-blue-700 transition-colors text-center"
+                                >
+                                    View
+                                </a>
+                                {% if document.can_download %}
+                                    <a 
+                                        href="{% url 'documents:download' document.id %}" 
+                                        class="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition-colors text-center"
+                                    >
+                                        Download
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            {% if documents.has_other_pages %}
+                <div class="flex justify-center mt-8">
+                    <nav class="flex items-center space-x-2">
+                        {% if documents.has_previous %}
+                            <a href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ documents.previous_page_number }}" 
+                               class="px-3 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors">
+                                Previous
+                            </a>
+                        {% endif %}
+
+                        {% for num in documents.paginator.page_range %}
+                            {% if documents.number == num %}
+                                <span class="px-3 py-2 bg-blue-600 text-white rounded">{{ num }}</span>
+                            {% elif num > documents.number|add:'-3' and num < documents.number|add:'3' %}
+                                <a href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ num }}" 
+                                   class="px-3 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors">
+                                    {{ num }}
+                                </a>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if documents.has_next %}
+                            <a href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ documents.next_page_number }}" 
+                               class="px-3 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors">
+                                Next
+                            </a>
+                        {% endif %}
+                    </nav>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="text-center py-12">
+                <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-600 mb-2">No documents found</h3>
+                <p class="text-gray-500">Try adjusting your search criteria or browse all documents.</p>
+                <a href="{% url 'documents:list' %}" class="inline-block mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                    Browse All Documents
+                </a>
+            </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Search History -->
+    {% if search_history %}
+    <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Searches</h3>
+        <div class="space-y-2">
+            {% for search in search_history %}
+                <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded">
+                    <button 
+                        class="recent-search-btn text-left text-blue-600 hover:text-blue-800"
+                        data-search-query="{{ search.query }}"
+                    >
+                        "{{ search.query }}" 
+                        <span class="text-gray-500 text-sm">({{ search.created_at|timesince }} ago)</span>
+                    </button>
+                    <button 
+                        class="remove-search-btn text-gray-400 hover:text-red-600"
+                        data-search-id="{{ search.id }}"
+                    >
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Save Search Modal -->
+<div id="save-search-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full">
+            <div class="p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Save Search</h3>
+                <form id="save-search-form">
+                    <div class="mb-4">
+                        <label for="search-name" class="block text-sm font-medium text-gray-700 mb-2">
+                            Search Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="search-name" 
+                            name="name" 
+                            required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                            placeholder="Enter a name for this search..."
+                        >
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button 
+                            type="button" 
+                            id="cancel-save-search"
+                            class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors"
+                        >
+                            Cancel
+                        </button>
+                        <button 
+                            type="submit"
+                            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                        >
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchForm = document.getElementById('search-form');
+    const searchQuery = document.getElementById('search-query');
+    const searchSuggestions = document.getElementById('search-suggestions');
+    const sortSelect = document.getElementById('sort');
+    const clearFiltersBtn = document.getElementById('clear-filters');
+    const saveSearchBtn = document.getElementById('save-search');
+    const saveSearchModal = document.getElementById('save-search-modal');
+    const saveSearchForm = document.getElementById('save-search-form');
+    const cancelSaveSearchBtn = document.getElementById('cancel-save-search');
+
+    let searchTimeout;
+    let currentSearchParams = new URLSearchParams(window.location.search);
+
+    // Auto-complete functionality
+    searchQuery.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        const query = this.value.trim();
+        
+        if (query.length >= 2) {
+            searchTimeout = setTimeout(() => {
+                fetchSearchSuggestions(query);
+            }, 300);
+        } else {
+            hideSuggestions();
+        }
+    });
+
+    // Hide suggestions when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!searchQuery.contains(e.target) && !searchSuggestions.contains(e.target)) {
+            hideSuggestions();
+        }
+    });
+
+    // Sort change handler
+    sortSelect.addEventListener('change', function() {
+        const params = new URLSearchParams(window.location.search);
+        params.set('sort', this.value);
+        window.location.search = params.toString();
+    });
+
+    // Clear filters
+    clearFiltersBtn.addEventListener('click', function() {
+        window.location.href = window.location.pathname;
+    });
+
+    // Save search functionality
+    saveSearchBtn.addEventListener('click', function() {
+        if (hasActiveSearch()) {
+            saveSearchModal.classList.remove('hidden');
+        } else {
+            alert('Please perform a search first before saving.');
+        }
+    });
+
+    cancelSaveSearchBtn.addEventListener('click', function() {
+        saveSearchModal.classList.add('hidden');
+    });
+
+    saveSearchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const searchName = formData.get('name');
+        
+        if (searchName.trim()) {
+            saveCurrentSearch(searchName.trim());
+        }
+    });
+
+    // Saved search buttons
+    document.querySelectorAll('.saved-search-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const searchParams = JSON.parse(this.dataset.searchParams);
+            applySearchParams(searchParams);
+        });
+    });
+
+    // Recent search buttons
+    document.querySelectorAll('.recent-search-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const query = this.dataset.searchQuery;
+            searchQuery.value = query;
+            searchForm.submit();
+        });
+    });
+
+    // Remove search history buttons
+    document.querySelectorAll('.remove-search-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const searchId = this.dataset.searchId;
+            removeSearchHistory(searchId);
+        });
+    });
+
+    // Functions
+    function fetchSearchSuggestions(query) {
+        fetch(`/api/search/suggestions/?q=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data => {
+                displaySuggestions(data.suggestions);
+            })
+            .catch(error => {
+                console.error('Error fetching suggestions:', error);
+            });
+    }
+
+    function displaySuggestions(suggestions) {
+        if (suggestions.length === 0) {
+            hideSuggestions();
+            return;
+        }
+
+        searchSuggestions.innerHTML = '';
+        suggestions.forEach(suggestion => {
+            const div = document.createElement('div');
+            div.className = 'search-suggestion';
+            div.textContent = suggestion;
+            div.addEventListener('click', function() {
+                searchQuery.value = suggestion;
+                hideSuggestions();
+                searchForm.submit();
+            });
+            searchSuggestions.appendChild(div);
+        });
+
+        searchSuggestions.classList.remove('hidden');
+    }
+
+    function hideSuggestions() {
+        searchSuggestions.classList.add('hidden');
+    }
+
+    function hasActiveSearch() {
+        const params = new URLSearchParams(window.location.search);
+        return params.has('q') || params.has('category') || params.has('file_type') || 
+               params.has('date_from') || params.has('date_to') || params.has('tags') || 
+               params.has('author');
+    }
+
+    function saveCurrentSearch(name) {
+        const params = new URLSearchParams(window.location.search);
+        const searchData = {
+            name: name,
+            search_params: Object.fromEntries(params.entries())
+        };
+
+        fetch('/api/search/save/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify(searchData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                saveSearchModal.classList.add('hidden');
+                location.reload(); // Refresh to show the new saved search
+            } else {
+                alert('Error saving search: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error saving search:', error);
+            alert('Error saving search. Please try again.');
+        });
+    }
+
+    function applySearchParams(params) {
+        const url = new URL(window.location);
+        url.search = new URLSearchParams(params).toString();
+        window.location.href = url.toString();
+    }
+
+    function removeSearchHistory(searchId) {
+        if (confirm('Remove this search from history?')) {
+            fetch(`/api/search/history/${searchId}/`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    alert('Error removing search from history.');
+                }
+            })
+            .catch(error => {
+                console.error('Error removing search:', error);
+                alert('Error removing search from history.');
+            });
+        }
+    }
+
+    // Real-time search (optional - can be enabled for instant results)
+    function enableRealTimeSearch() {
+        let realTimeTimeout;
+        
+        function handleRealTimeSearch() {
+            clearTimeout(realTimeTimeout);
+            realTimeTimeout = setTimeout(() => {
+                if (searchQuery.value.trim().length >= 2) {
+                    performRealTimeSearch();
+                }
+            }, 500);
+        }
+
+        searchQuery.addEventListener('input', handleRealTimeSearch);
+        document.getElementById('category').addEventListener('change', handleRealTimeSearch);
+        document.getElementById('file_type').addEventListener('change', handleRealTimeSearch);
+    }
+
+    function performRealTimeSearch() {
+        const formData = new FormData(searchForm);
+        const params = new URLSearchParams(formData);
+        
+        fetch(`/api/search/?${params.toString()}`)
+            .then(response => response.json())
+            .then(data => {
+                updateSearchResults(data);
+            })
+            .catch(error => {
+                console.error('Error performing real-time search:', error);
+            });
+    }
+
+    function updateSearchResults(data) {
+        const resultsContainer = document.getElementById('search-results');
+        if (resultsContainer && data.results) {
+            // Update results without page reload
+            resultsContainer.innerHTML = data.results_html;
+        }
+    }
+
+    // Uncomment the line below to enable real-time search
+    // enableRealTimeSearch();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}{% block head_title %}{% endblock %} | EDMS{% endblock %}
+
+{% block auth_content %}
+<div class="max-w-md w-full space-y-8">
+    {% block account_content %}
+    {% endblock %}
+</div>
+{% endblock %}

@@ -1,0 +1,224 @@
+{% comment %}
+Enhanced modal components for document detail view
+{% endcomment %}
+
+<!-- Share Document Modal -->
+<div id="share-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Share Document</h3>
+            <form id="share-form">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div>
+                        <label for="share-expires" class="block text-sm font-medium text-gray-700">Expires In (Days)</label>
+                        <select id="share-expires" name="expires_in_days" class="form-select mt-1">
+                            <option value="">Never</option>
+                            <option value="1">1 Day</option>
+                            <option value="7">1 Week</option>
+                            <option value="30">1 Month</option>
+                            <option value="90">3 Months</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="share-max-downloads" class="block text-sm font-medium text-gray-700">Max Downloads</label>
+                        <input type="number" id="share-max-downloads" name="max_downloads" class="form-input mt-1" min="1" placeholder="Unlimited">
+                    </div>
+                    
+                    <div>
+                        <label for="share-password" class="block text-sm font-medium text-gray-700">Password (Optional)</label>
+                        <input type="password" id="share-password" name="password" class="form-input mt-1" placeholder="Leave blank for no password">
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allow-preview" name="allow_preview" checked class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                            <span class="ml-2 text-sm text-gray-700">Allow preview</span>
+                        </label>
+                        
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allow-download" name="allow_download" checked class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                            <span class="ml-2 text-sm text-gray-700">Allow download</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" class="btn-secondary" onclick="closeShareModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Create Share Link</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Upload New Version Modal -->
+<div id="version-upload-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Upload New Version</h3>
+            <form id="version-upload-form" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div>
+                        <label for="version-file" class="block text-sm font-medium text-gray-700">Select File</label>
+                        <input type="file" id="version-file" name="file" class="form-input mt-1" required>
+                        <p class="text-sm text-gray-500 mt-1">Choose a new version of this document</p>
+                    </div>
+                    
+                    <div>
+                        <label for="version-notes" class="block text-sm font-medium text-gray-700">Change Notes</label>
+                        <textarea id="version-notes" name="change_notes" rows="3" 
+                                  class="form-textarea mt-1" placeholder="Describe the changes in this version"></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" class="btn-secondary" onclick="closeVersionModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Upload Version</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Move Document Modal -->
+<div id="move-document-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Move Document</h3>
+            <form id="move-document-form">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div>
+                        <label for="move-folder" class="block text-sm font-medium text-gray-700">Select Folder</label>
+                        <select id="move-folder" name="folder_id" class="form-select mt-1">
+                            <option value="">Root Folder</option>
+                            <!-- Folder options will be populated dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="move-category" class="block text-sm font-medium text-gray-700">Category (Optional)</label>
+                        <select id="move-category" name="category_id" class="form-select mt-1">
+                            <option value="">Keep current category</option>
+                            {% for category in categories %}
+                                <option value="{{ category.id }}">{{ category.get_full_path }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" class="btn-secondary" onclick="closeMoveModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Move Document</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Document Metadata Modal -->
+<div id="edit-metadata-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Edit Document Metadata</h3>
+            <form id="edit-metadata-form">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div>
+                        <label for="edit-title" class="block text-sm font-medium text-gray-700">Title</label>
+                        <input type="text" id="edit-title" name="title" value="{{ document.title }}" 
+                               class="form-input mt-1" required>
+                    </div>
+                    
+                    <div>
+                        <label for="edit-description" class="block text-sm font-medium text-gray-700">Description</label>
+                        <textarea id="edit-description" name="description" rows="3" 
+                                  class="form-textarea mt-1">{{ document.description }}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="edit-category" class="block text-sm font-medium text-gray-700">Category</label>
+                        <select id="edit-category" name="category_id" class="form-select mt-1">
+                            {% for category in categories %}
+                                <option value="{{ category.id }}" {% if category.id == document.category.id %}selected{% endif %}>
+                                    {{ category.get_full_path }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="edit-tags" class="block text-sm font-medium text-gray-700">Tags</label>
+                        <input type="text" id="edit-tags" name="tags" 
+                               value="{% for tag in document.tags.all %}{{ tag.name }}{% if not forloop.last %}, {% endif %}{% endfor %}"
+                               class="form-input mt-1" placeholder="Enter tags separated by commas">
+                    </div>
+                    
+                    <div>
+                        <label for="edit-status" class="block text-sm font-medium text-gray-700">Status</label>
+                        <select id="edit-status" name="status" class="form-select mt-1">
+                            {% for status_code, status_name in document.STATUS_CHOICES %}
+                                <option value="{{ status_code }}" {% if status_code == document.status %}selected{% endif %}>
+                                    {{ status_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="is_confidential" {% if document.is_confidential %}checked{% endif %} 
+                                   class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                            <span class="ml-2 text-sm text-gray-700">Mark as confidential</span>
+                        </label>
+                        
+                        <label class="flex items-center">
+                            <input type="checkbox" name="is_public" {% if document.is_public %}checked{% endif %} 
+                                   class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                            <span class="ml-2 text-sm text-gray-700">Make publicly accessible</span>
+                        </label>
+                        
+                        <label class="flex items-center">
+                            <input type="checkbox" name="allow_comments" {% if document.allow_comments %}checked{% endif %} 
+                                   class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                            <span class="ml-2 text-sm text-gray-700">Allow comments</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" class="btn-secondary" onclick="closeEditMetadataModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="delete-confirmation-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100">
+                <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                </svg>
+            </div>
+            <div class="mt-3 text-center">
+                <h3 class="text-lg font-medium text-gray-900">Delete Document</h3>
+                <div class="mt-2">
+                    <p class="text-sm text-gray-500">
+                        Are you sure you want to delete "<span id="document-title-to-delete">this document</span>"? This action cannot be undone.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-5 flex justify-center space-x-3">
+                <button type="button" id="cancel-delete-btn" class="btn-secondary">Cancel</button>
+                <button type="button" id="confirm-delete-btn" class="btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>

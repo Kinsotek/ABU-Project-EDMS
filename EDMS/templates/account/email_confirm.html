@@ -1,0 +1,59 @@
+{% extends "account/base.html" %}
+
+{% load i18n %}
+{% load account %}
+
+{% block head_title %}{% trans "Confirm E-mail Address" %}{% endblock %}
+
+{% block account_content %}
+<div class="bg-white dark:bg-gray-800 shadow rounded-lg p-8">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            {% trans "Confirm E-mail Address" %}
+        </h2>
+    </div>
+
+    {% if confirmation %}
+        {% user_display confirmation.email_address.user as user_display %}
+        
+        <p class="text-gray-600 dark:text-gray-300 mb-6">
+            {% blocktrans with confirmation.email_address.email as email %}Please confirm that <a href="mailto:{{ email }}" class="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">{{ email }}</a> is an e-mail address for user {{ user_display }}.{% endblocktrans %}
+        </p>
+
+        <form method="post" action="{% url 'account_confirm_email' confirmation.key %}">
+            {% csrf_token %}
+            <div class="flex justify-center space-x-4">
+                <button type="submit" 
+                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    {% trans 'Confirm' %}
+                </button>
+            </div>
+        </form>
+    {% else %}
+        <div class="rounded-md bg-red-50 dark:bg-red-900 p-4 mb-6">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-medium text-red-800 dark:text-red-200">
+                        {% trans "Error" %}
+                    </h3>
+                    <div class="mt-2 text-sm text-red-700 dark:text-red-300">
+                        {% trans "This e-mail confirmation link expired or is invalid. Please request a new one." %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center">
+            <a href="{% url 'account_email' %}" 
+               class="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
+                {% trans "Request a new confirmation" %}
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

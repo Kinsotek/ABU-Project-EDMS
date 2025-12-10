@@ -1,0 +1,345 @@
+<!-- Modern Enhanced Sidebar -->
+<div class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 z-30">
+    <div
+        class="flex flex-col flex-grow min-h-0 bg-white border-r border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+        <!-- Logo and Brand -->
+        <div class="flex-shrink-0 border-b border-gray-200 dark:border-gray-700">
+            <a href="{% url 'users:homepage' %}"
+                class="flex items-center px-4 py-5 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="bg-gradient-to-r from-blue-500 to-yellow-600 p-1 rounded-lg">
+                            <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-gray-900 dark:text-white">EDMS</h1>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Document Management</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
+            <!-- Dashboard -->
+            <a href="{% url 'users:dashboard' %}"
+                class="{% if request.resolver_match.url_name == 'dashboard' %}bg-primary-50 text-primary-700 border-l-4 border-primary-500 dark:bg-primary-900 dark:text-primary-100{% else %}text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700{% endif %} group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                <svg class="mr-3 flex-shrink-0 h-6 w-6 {% if request.resolver_match.url_name == 'dashboard' %}text-primary-600 dark:text-primary-400{% else %}text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300{% endif %}"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 5a2 2 0 012-2h4a2 2 0 012 2v6H8V5z" />
+                </svg>
+                Dashboard
+            </a>
+
+            <!-- Documents -->
+            <a href="{% url 'documents:list' %}"
+                class="{% if 'document' in request.resolver_match.url_name %}bg-primary-50 text-primary-700 border-l-4 border-primary-500 dark:bg-primary-900 dark:text-primary-100{% else %}text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700{% endif %} group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                <svg class="mr-3 flex-shrink-0 h-6 w-6 {% if 'document' in request.resolver_match.url_name %}text-primary-600 dark:text-primary-400{% else %}text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300{% endif %}"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Documents
+            </a>
+
+            <!-- Upload -->
+            <a href="{% url 'documents:upload' %}"
+                class="{% if request.resolver_match.url_name == 'upload' %}bg-primary-50 text-primary-700 border-l-4 border-primary-500 dark:bg-primary-900 dark:text-primary-100{% else %}text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700{% endif %} group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                <svg class="mr-3 flex-shrink-0 h-6 w-6 {% if request.resolver_match.url_name == 'upload' %}text-primary-600 dark:text-primary-400{% else %}text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300{% endif %}"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                Upload
+            </a>
+
+            <!-- Search -->
+            <a href="{% url 'search:search_page' %}"
+                class="{% if 'search' in request.resolver_match.url_name %}bg-primary-50 text-primary-700 border-l-4 border-primary-500 dark:bg-primary-900 dark:text-primary-100{% else %}text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700{% endif %} group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                <svg class="mr-3 flex-shrink-0 h-6 w-6 {% if 'search' in request.resolver_match.url_name %}text-primary-600 dark:text-primary-400{% else %}text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300{% endif %}"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Search
+            </a>
+
+            <!-- Categories -->
+            <a href="#"
+                class="text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+                Categories
+            </a>
+
+            {% if user.is_document_admin or user.is_staff %}
+            <!-- Admin Section -->
+            <div class="pt-6">
+                <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider dark:text-gray-400">
+                    Administration</h3>
+                <div class="mt-2 space-y-1">
+                    <a href="#"
+                        class="text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+                        </svg>
+                        Users
+                    </a>
+
+                    <a href="#"
+                        class="text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        Permissions
+                    </a>
+
+                    <a href="#"
+                        class="text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                        </svg>
+                        Audit Log
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </nav>
+
+        <!-- User Profile Section -->
+        <div class="flex-shrink-0 flex border-t border-gray-200 p-4 dark:border-gray-700">
+            <a href="{% url 'users:profile' %}" class="flex-shrink-0 w-full group block">
+                <div class="flex items-center">
+                    <div>
+                        {% if user.userprofile.avatar %}
+                        <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-gray-700"
+                            src="{{ user.userprofile.avatar.url }}" alt="{{ user.get_full_name }}">
+                        {% else %}
+                        <span
+                            class="inline-block h-10 w-10 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 overflow-hidden ring-2 ring-white dark:ring-gray-700">
+                            <svg class="h-full w-full text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div class="ml-3 min-w-0 flex-1">
+                        <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
+                            {{ user.get_full_name|default:user.username }}
+                        </p>
+                        <p class="text-xs font-medium text-gray-500 truncate dark:text-gray-400">
+                            {{ user.department|default:"No Department" }}
+                        </p>
+                    </div>
+                    <div>
+                        <svg class="h-5 w-5 text-gray-400 dark:text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile sidebar -->
+<div class="md:hidden">
+    <div class="fixed inset-0 flex z-40" id="mobile-sidebar" style="display: none;">
+        <div class="fixed inset-0 bg-gray-600 bg-opacity-75 dark:bg-gray-800 dark:bg-opacity-75"
+            onclick="toggleMobileSidebar()"></div>
+        <div class="relative flex-1 flex flex-col max-w-xs w-full bg-white dark:bg-gray-800">
+            <div class="absolute top-0 right-0 -mr-12 pt-2">
+                <button type="button"
+                    class="ml-1 flex items-center justify-center h-10 w-10 rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white dark:focus:ring-gray-300"
+                    onclick="toggleMobileSidebar()">
+                    <span class="sr-only">Close sidebar</span>
+                    <svg class="h-6 w-6 text-white dark:text-gray-300" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile sidebar content (same as desktop) -->
+            <div class="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto">
+                <!-- Same content as desktop sidebar -->
+                <div class="flex-shrink-0 border-b border-gray-200 dark:border-gray-700">
+                    <a href="{% url 'documents:list' %}"
+                        class="flex items-center px-4 py-5 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="bg-gradient-to-r from-blue-500 to-yellow-600 p-1 rounded-lg">
+                                    <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-3">
+                                <h1 class="text-xl font-bold text-gray-900 dark:text-white">EDMS</h1>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Document Management</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <nav class="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
+                    <!-- Dashboard -->
+                    <a href="{% url 'users:dashboard' %}"
+                        class="{% if request.resolver_match.url_name == 'dashboard' %}bg-primary-50 text-primary-700 border-l-4 border-primary-500 dark:bg-primary-900 dark:text-primary-100{% else %}text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700{% endif %} group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 {% if request.resolver_match.url_name == 'dashboard' %}text-primary-600 dark:text-primary-400{% else %}text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300{% endif %}"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 5a2 2 0 012-2h4a2 2 0 012 2v6H8V5z" />
+                        </svg>
+                        Dashboard
+                    </a>
+
+                    <!-- Documents -->
+                    <a href="{% url 'documents:list' %}"
+                        class="{% if 'document' in request.resolver_match.url_name %}bg-primary-50 text-primary-700 border-l-4 border-primary-500 dark:bg-primary-900 dark:text-primary-100{% else %}text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700{% endif %} group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 {% if 'document' in request.resolver_match.url_name %}text-primary-600 dark:text-primary-400{% else %}text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300{% endif %}"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Documents
+                    </a>
+
+                    <!-- Upload -->
+                    <a href="{% url 'documents:upload' %}"
+                        class="{% if request.resolver_match.url_name == 'upload' %}bg-primary-50 text-primary-700 border-l-4 border-primary-500 dark:bg-primary-900 dark:text-primary-100{% else %}text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700{% endif %} group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 {% if request.resolver_match.url_name == 'upload' %}text-primary-600 dark:text-primary-400{% else %}text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300{% endif %}"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        Upload
+                    </a>
+
+                    <!-- Search -->
+                    <a href="{% url 'search:search_page' %}"
+                        class="{% if 'search' in request.resolver_match.url_name %}bg-primary-50 text-primary-700 border-l-4 border-primary-500 dark:bg-primary-900 dark:text-primary-100{% else %}text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700{% endif %} group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 {% if 'search' in request.resolver_match.url_name %}text-primary-600 dark:text-primary-400{% else %}text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300{% endif %}"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        Search
+                    </a>
+
+                    <!-- Categories -->
+                    <a href="#"
+                        class="text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                        <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                        Categories
+                    </a>
+
+                    {% if user.is_document_admin or user.is_staff %}
+                    <!-- Admin Section -->
+                    <div class="pt-6">
+                        <h3
+                            class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider dark:text-gray-400">
+                            Administration</h3>
+                        <div class="mt-2 space-y-1">
+                            <a href="#"
+                                class="text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                                <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+                                </svg>
+                                Users
+                            </a>
+
+                            <a href="#"
+                                class="text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                                <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                                Permissions
+                            </a>
+
+                            <a href="#"
+                                class="text-gray-700 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 group flex items-center px-3 py-2.5 text-sm font-medium rounded-r-md border border-transparent transition-all duration-200">
+                                <svg class="mr-3 flex-shrink-0 h-6 w-6 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                                </svg>
+                                Audit Log
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </nav>
+
+                <!-- User Profile Section -->
+                <div class="flex-shrink-0 flex border-t border-gray-200 p-4 dark:border-gray-700">
+                    <a href="{% url 'users:profile' %}" class="flex-shrink-0 w-full group block">
+                        <div class="flex items-center">
+                            <div>
+                                {% if user.userprofile.avatar %}
+                                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-gray-700"
+                                    src="{{ user.userprofile.avatar.url }}" alt="{{ user.get_full_name }}">
+                                {% else %}
+                                <span
+                                    class="inline-block h-10 w-10 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 overflow-hidden ring-2 ring-white dark:ring-gray-700">
+                                    <svg class="h-full w-full text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                                    </svg>
+                                </span>
+                                {% endif %}
+                            </div>
+                            <div class="ml-3 min-w-0 flex-1">
+                                <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
+                                    {{ user.get_full_name|default:user.username }}
+                                </p>
+                                <p class="text-xs font-medium text-gray-500 truncate dark:text-gray-400">
+                                    {{ user.department|default:"No Department" }}
+                                </p>
+                            </div>
+                            <div>
+                                <svg class="h-5 w-5 text-gray-400 dark:text-gray-500" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

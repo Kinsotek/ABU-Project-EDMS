@@ -1,0 +1,207 @@
+{% extends "account/base.html" %}
+
+{% load i18n %}
+
+{% block head_title %}{% trans "Sign Up" %}{% endblock %}
+
+{% block account_content %}
+
+<div class="bg-white dark:bg-gray-800 shadow rounded-lg p-8">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            {% trans "Create Account" %}
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300">
+            {% trans "Sign up for a new account" %}
+        </p>
+    </div>
+
+    <form class="space-y-6" id="signup_form" method="post" action="{% url 'account_signup' %}">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="rounded-md bg-red-50 dark:bg-red-900 p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-red-800 dark:text-red-200">
+                            {% trans "Error" %}
+                        </h3>
+                        <div class="mt-2 text-sm text-red-700 dark:text-red-300">
+                            {{ form.non_field_errors }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+                <label for="{{ form.first_name.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    {% trans "First Name" %}
+                </label>
+                <div class="mt-1">
+                    <input id="{{ form.first_name.id_for_label }}" 
+                           name="{{ form.first_name.html_name }}" 
+                           type="text" 
+                           class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                           value="{{ form.first_name.value|default:'' }}">
+                </div>
+                {% if form.first_name.errors %}
+                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.first_name.errors }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.last_name.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    {% trans "Last Name" %}
+                </label>
+                <div class="mt-1">
+                    <input id="{{ form.last_name.id_for_label }}" 
+                           name="{{ form.last_name.html_name }}" 
+                           type="text" 
+                           class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                           value="{{ form.last_name.value|default:'' }}">
+                </div>
+                {% if form.last_name.errors %}
+                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.last_name.errors }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div>
+            <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                {% trans "Username" %}
+            </label>
+            <div class="mt-1">
+                    <input id="{{ form.username.id_for_label }}" 
+                           name="{{ form.username.html_name }}" 
+                           type="text" 
+                           class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                           value="{{ form.username.value|default:'' }}">
+            </div>
+            {% if form.username.errors %}
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.username.errors }}</p>
+            {% endif %}
+            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                {% trans "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only." %}
+            </p>
+        </div>
+
+        <div>
+            <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                {% trans "Email" %}
+            </label>
+            <div class="mt-1">
+                <input id="{{ form.email.id_for_label }}" 
+                       name="{{ form.email.html_name }}" 
+                       type="email" 
+                       class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                       value="{{ form.email.value|default:'' }}">
+            </div>
+            {% if form.email.errors %}
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.email.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="{{ form.department.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                {% trans "Department" %}
+            </label>
+            <div class="mt-1">
+                <select id="{{ form.department.id_for_label }}" 
+                        name="{{ form.department.html_name }}" 
+                        class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white">
+                    {% for choice in form.department.field.choices %}
+                        <option value="{{ choice.0 }}" {% if form.department.value == choice.0 %}selected{% endif %}>
+                            {{ choice.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% if form.department.errors %}
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.department.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="{{ form.role.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                {% trans "Role" %}
+            </label>
+            <div class="mt-1">
+                <select id="{{ form.role.id_for_label }}" 
+                        name="{{ form.role.html_name }}" 
+                        class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white">
+                    {% for choice in form.role.field.choices %}
+                        <option value="{{ choice.0 }}" {% if form.role.value == choice.0 %}selected{% endif %}>
+                            {{ choice.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% if form.role.errors %}
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.role.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+                <label for="{{ form.password1.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    {% trans "Password" %}
+                </label>
+                <div class="mt-1">
+                    <input id="{{ form.password1.id_for_label }}" 
+                           name="{{ form.password1.html_name }}" 
+                           type="password" 
+                           class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white">
+                </div>
+                {% if form.password1.errors %}
+                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.password1.errors }}</p>
+                {% endif %}
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    {% trans "Your password must contain at least 8 characters." %}
+                </p>
+            </div>
+
+            <div>
+                <label for="{{ form.password2.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    {% trans "Password (again)" %}
+                </label>
+                <div class="mt-1">
+                    <input id="{{ form.password2.id_for_label }}" 
+                           name="{{ form.password2.html_name }}" 
+                           type="password" 
+                           class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white">
+                </div>
+                {% if form.password2.errors %}
+                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.password2.errors }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if redirect_field_value %}
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+        {% endif %}
+
+        <div>
+            <button type="submit" 
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600">
+                {% trans "Sign Up" %}
+            </button>
+        </div>
+    </form>
+
+    <div class="mt-6 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+            {% trans "Already have an account?" %}
+            <a href="{% url 'account_login' %}" class="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
+                {% trans "Sign in" %}
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

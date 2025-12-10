@@ -1,0 +1,481 @@
+/**
+ * CSS Test Styles for Responsive Design Validation
+ * These styles help test responsive behavior across different screen sizes
+ */
+
+/* Test Media Query Breakpoints */
+@media screen and (max-width: 480px) {
+    .test-mobile-only {
+        display: block;
+        background-color: #ef4444; /* Red for mobile */
+    }
+    
+    .test-mobile-hidden {
+        display: none;
+    }
+    
+    /* Test mobile-specific layouts */
+    .test-mobile-stack {
+        flex-direction: column;
+    }
+    
+    .test-mobile-full-width {
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    .test-tablet-only {
+        display: block;
+        background-color: #f59e0b; /* Orange for tablet */
+    }
+    
+    .test-tablet-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .test-desktop-small {
+        display: block;
+        background-color: #10b981; /* Green for small desktop */
+    }
+    
+    .test-desktop-small-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (min-width: 1025px) {
+    .test-desktop-large {
+        display: block;
+        background-color: #3b82f6; /* Blue for large desktop */
+    }
+    
+    .test-desktop-large-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Test Touch Target Sizes */
+.test-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px;
+    margin: 4px;
+    border: 2px solid #e5e7eb;
+    background-color: #f9fafb;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.test-touch-target:hover {
+    background-color: #e5e7eb;
+    border-color: #3b82f6;
+}
+
+.test-touch-target:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* Test Responsive Typography */
+.test-responsive-text {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media screen and (min-width: 768px) {
+    .test-responsive-text {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .test-responsive-text {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+}
+
+/* Test Flexible Layouts */
+.test-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.test-flex-item {
+    flex: 1 1 300px;
+    min-width: 0;
+    padding: 1rem;
+    background-color: #f3f4f6;
+    border-radius: 0.5rem;
+}
+
+/* Test Grid Layouts */
+.test-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.test-grid-item {
+    padding: 1rem;
+    background-color: #f3f4f6;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+}
+
+/* Test Form Responsiveness */
+.test-form-container {
+    max-width: 100%;
+    padding: 1rem;
+}
+
+.test-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media screen and (min-width: 768px) {
+    .test-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .test-form-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.test-form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.test-form-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Test Navigation Responsiveness */
+.test-nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.test-nav-menu {
+    display: none;
+}
+
+@media screen and (min-width: 768px) {
+    .test-nav-menu {
+        display: flex;
+        gap: 2rem;
+    }
+}
+
+.test-nav-toggle {
+    display: block;
+    padding: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+@media screen and (min-width: 768px) {
+    .test-nav-toggle {
+        display: none;
+    }
+}
+
+/* Test Modal Responsiveness */
+.test-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+}
+
+.test-modal-content {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+@media screen and (max-width: 480px) {
+    .test-modal-content {
+        margin: 0;
+        border-radius: 0;
+        max-height: 100vh;
+        height: 100vh;
+    }
+}
+
+/* Test Table Responsiveness */
+.test-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.test-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+.test-table th,
+.test-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.test-table th {
+    background-color: #f9fafb;
+    font-weight: 600;
+}
+
+/* Test Card Layouts */
+.test-card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+.test-card {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    transition: box-shadow 0.2s ease;
+}
+
+.test-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Test Image Responsiveness */
+.test-image-container {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.test-responsive-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Test Accessibility Features */
+.test-focus-visible:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.test-screen-reader-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Test High Contrast Mode */
+@media (prefers-contrast: high) {
+    .test-high-contrast {
+        border: 2px solid #000000;
+        background-color: #ffffff;
+        color: #000000;
+    }
+    
+    .test-high-contrast:focus {
+        outline: 3px solid #000000;
+        outline-offset: 2px;
+    }
+}
+
+/* Test Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .test-animation {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* Test Dark Mode */
+@media (prefers-color-scheme: dark) {
+    .test-dark-mode {
+        background-color: #1f2937;
+        color: #f9fafb;
+        border-color: #374151;
+    }
+    
+    .test-dark-mode .test-form-input {
+        background-color: #374151;
+        color: #f9fafb;
+        border-color: #4b5563;
+    }
+    
+    .test-dark-mode .test-card {
+        background-color: #374151;
+        border-color: #4b5563;
+    }
+}
+
+/* Test Print Styles */
+@media print {
+    .test-print-hidden {
+        display: none;
+    }
+    
+    .test-print-visible {
+        display: block;
+    }
+    
+    .test-print-page-break {
+        page-break-before: always;
+    }
+    
+    .test-print-no-break {
+        page-break-inside: avoid;
+    }
+}
+
+/* Test Container Queries (Future-proofing) */
+@container (min-width: 400px) {
+    .test-container-query {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Test Aspect Ratios */
+.test-aspect-ratio-16-9 {
+    aspect-ratio: 16 / 9;
+    background-color: #f3f4f6;
+    border-radius: 0.5rem;
+}
+
+.test-aspect-ratio-1-1 {
+    aspect-ratio: 1 / 1;
+    background-color: #f3f4f6;
+    border-radius: 0.5rem;
+}
+
+/* Test Clamp for Responsive Typography */
+.test-clamp-text {
+    font-size: clamp(1rem, 2.5vw, 2rem);
+    line-height: 1.5;
+}
+
+/* Test CSS Grid Areas */
+.test-grid-areas {
+    display: grid;
+    grid-template-areas: 
+        "header header"
+        "sidebar main"
+        "footer footer";
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    gap: 1rem;
+}
+
+@media screen and (max-width: 768px) {
+    .test-grid-areas {
+        grid-template-areas: 
+            "header"
+            "main"
+            "sidebar"
+            "footer";
+        grid-template-columns: 1fr;
+    }
+}
+
+.test-grid-header {
+    grid-area: header;
+    background-color: #3b82f6;
+    color: white;
+    padding: 1rem;
+}
+
+.test-grid-sidebar {
+    grid-area: sidebar;
+    background-color: #f3f4f6;
+    padding: 1rem;
+}
+
+.test-grid-main {
+    grid-area: main;
+    background-color: #ffffff;
+    padding: 1rem;
+}
+
+.test-grid-footer {
+    grid-area: footer;
+    background-color: #6b7280;
+    color: white;
+    padding: 1rem;
+}
+
+/* Test Utility Classes for Testing */
+.test-border-debug {
+    border: 1px solid red !important;
+}
+
+.test-bg-debug {
+    background-color: rgba(255, 0, 0, 0.1) !important;
+}
+
+.test-outline-debug {
+    outline: 2px solid blue !important;
+}
+
+/* Test Performance Optimizations */
+.test-will-change {
+    will-change: transform;
+}
+
+.test-contain-layout {
+    contain: layout;
+}
+
+.test-content-visibility {
+    content-visibility: auto;
+    contain-intrinsic-size: 200px;
+}

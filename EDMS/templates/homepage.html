@@ -1,0 +1,826 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>EDMS - Electronic Document Management System | Transform Your Document Workflow</title>
+    <meta name="description" content="Streamline your document workflow with AI-powered organization, enterprise-grade security, and seamless collaboration tools. Trusted by 10,000+ organizations worldwide.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/homepage-animations.css' %}">
+    
+    <!-- Chart.js for infographics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+
+<body class="h-full bg-white dark:bg-gray-900">
+    <!-- Header -->
+    {% include 'components/header_homepage.html' %}
+    <!-- Enhanced Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-yellow-50 dark:from-gray-900 dark:via-blue-900 dark:to-indigo-900 min-h-screen flex items-center">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob dark:bg-blue-600"></div>
+            <div class="absolute top-40 right-10 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000 dark:bg-yellow-600"></div>
+            <div class="absolute -bottom-8 left-20 w-72 h-72 bg-indigo-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000 dark:bg-indigo-600"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 text-blue-800 text-sm font-medium mb-6 dark:bg-blue-900 dark:text-blue-200">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                        Trusted by 10,000+ Organizations Worldwide
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-gray-900 tracking-tight dark:text-white leading-tight">
+                        <span class="block">Intelligent</span>
+                        <span class="block bg-gradient-to-r from-blue-600 via-yellow-600 to-indigo-600 bg-clip-text text-transparent mt-2">Document Management</span>
+                        <span class="block text-3xl md:text-4xl lg:text-5xl mt-4 text-gray-700 dark:text-gray-300">for Modern Teams</span>
+                    </h1>
+
+                    <p class="mt-8 text-xl lg:text-2xl text-gray-600 max-w-2xl mx-auto lg:mx-0 dark:text-gray-300 leading-relaxed">
+                        Transform your document workflow with <span class="font-semibold text-blue-600 dark:text-blue-400">AI-powered organization</span>, 
+                        <span class="font-semibold text-yellow-600 dark:text-yellow-400">enterprise-grade security</span>, and 
+                        <span class="font-semibold text-indigo-600 dark:text-indigo-400">seamless collaboration</span> tools.
+                    </p>
+
+                    <!-- Key Benefits -->
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                        <div class="flex items-center justify-center lg:justify-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-700 dark:text-gray-300">80% Faster Document Retrieval</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-700 dark:text-gray-300">99.9% Uptime Guarantee</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-700 dark:text-gray-300">SOC 2 Compliant</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="{% url 'account_signup' %}" class="group px-8 py-4 border border-transparent text-lg font-semibold rounded-xl text-white bg-gradient-to-r from-blue-600 to-yellow-600 hover:from-blue-700 hover:to-yellow-700 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 text-center">
+                            <span class="flex items-center justify-center">
+                                Start Free 14-Day Trial
+                                <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a href="#demo" class="px-8 py-4 border-2 border-gray-300 text-lg font-semibold rounded-xl text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-400 shadow-lg hover:shadow-xl transition-all duration-300 text-center dark:bg-gray-800 dark:border-gray-600 dark:text-white dark:hover:bg-gray-700">
+                            Watch Demo
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="mt-12 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-8">
+                        <div class="flex items-center">
+                            <div class="flex -space-x-2">
+                                <img class="inline-block h-12 w-12 rounded-full ring-2 ring-white dark:ring-gray-800" src="https://images.unsplash.com/photo-1491528323818-fdd1faba62cc?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                <img class="inline-block h-12 w-12 rounded-full ring-2 ring-white dark:ring-gray-800" src="https://images.unsplash.com/photo-1550525811-e5869dd03032?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                <img class="inline-block h-12 w-12 rounded-full ring-2 ring-white dark:ring-gray-800" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                <img class="inline-block h-12 w-12 rounded-full ring-2 ring-white dark:ring-gray-800" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-semibold text-gray-900 dark:text-white">Join 10,000+ teams</p>
+                                <div class="flex items-center">
+                                    <div class="flex text-yellow-400">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    </div>
+                                    <span class="ml-2 text-sm font-medium text-gray-600 dark:text-gray-400">4.9/5 rating</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm text-gray-500 dark:text-gray-400">No credit card required</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">14-day free trial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Interactive Dashboard Preview -->
+                <div class="relative" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="relative rounded-3xl bg-white p-8 shadow-2xl border border-gray-100 transform hover:scale-105 transition-transform duration-500 dark:bg-gray-800 dark:border-gray-700">
+                        <!-- Browser Chrome -->
+                        <div class="flex items-center justify-between mb-8 pb-6 border-b border-gray-200 dark:border-gray-700">
+                            <div class="flex items-center space-x-2">
+                                <div class="h-3 w-3 rounded-full bg-red-400"></div>
+                                <div class="h-3 w-3 rounded-full bg-yellow-400"></div>
+                                <div class="h-3 w-3 rounded-full bg-green-400"></div>
+                            </div>
+                            <div class="text-sm font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-4 py-2 rounded-full">
+                                edms.dashboard
+                            </div>
+                        </div>
+
+                        <!-- Enhanced Dashboard Content -->
+                        <div class="space-y-6">
+                            <!-- Stats Row -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-xl dark:from-blue-900 dark:to-indigo-900">
+                                    <div class="flex items-center">
+                                        <div class="p-3 bg-blue-100 rounded-xl dark:bg-blue-800">
+                                            <svg class="h-6 w-6 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-sm font-medium text-gray-600 dark:text-gray-300">Documents</p>
+                                            <p class="text-xl font-bold text-gray-900 dark:text-white">1,247</p>
+                                            <p class="text-xs text-green-600 dark:text-green-400">+12% this month</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-xl dark:from-green-900 dark:to-emerald-900">
+                                    <div class="flex items-center">
+                                        <div class="p-3 bg-green-100 rounded-xl dark:bg-green-800">
+                                            <svg class="h-6 w-6 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                            </svg>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-sm font-medium text-gray-600 dark:text-gray-300">Team</p>
+                                            <p class="text-xl font-bold text-gray-900 dark:text-white">24</p>
+                                            <p class="text-xs text-blue-600 dark:text-blue-400">Active now</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Files -->
+                            <div class="space-y-4">
+                                <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Recent Files</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors dark:bg-gray-700 dark:hover:bg-gray-600">
+                                        <div class="p-2 bg-red-100 rounded-lg dark:bg-red-900">
+                                            <svg class="h-5 w-5 text-red-600 dark:text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd" />
+                                            </svg>
+                                        </div>
+                                        <div class="ml-4 flex-1">
+                                            <p class="text-sm font-semibold text-gray-900 dark:text-white">Q4 Financial Report.pdf</p>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400">2 hours ago • 2.4 MB</p>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                                            <span class="text-xs text-green-600 dark:text-green-400">Synced</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors dark:bg-gray-700 dark:hover:bg-gray-600">
+                                        <div class="p-2 bg-blue-100 rounded-lg dark:bg-blue-900">
+                                            <svg class="h-5 w-5 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd" />
+                                            </svg>
+                                        </div>
+                                        <div class="ml-4 flex-1">
+                                            <p class="text-sm font-semibold text-gray-900 dark:text-white">Project Proposal.docx</p>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400">1 day ago • 1.8 MB</p>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                                            <span class="text-xs text-yellow-600 dark:text-yellow-400">Pending</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Elements -->
+                    <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-gradient-to-r from-blue-200 to-yellow-200 rounded-full opacity-60 animate-float dark:from-blue-800 dark:to-yellow-800"></div>
+                    <div class="absolute -top-8 -right-8 w-32 h-32 bg-gradient-to-r from-indigo-200 to-blue-200 rounded-full opacity-60 animate-float animation-delay-1000 dark:from-indigo-800 dark:to-blue-800"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Stats & Infographics Section -->
+    <section class="py-20 bg-white dark:bg-gray-900" id="stats">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16" data-aos="fade-up">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 text-blue-800 text-sm font-medium mb-6 dark:bg-blue-900 dark:text-blue-200">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                    Trusted by Organizations Worldwide
+                </div>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-6">
+                    Transforming Document Management
+                    <span class="block bg-gradient-to-r from-blue-600 to-yellow-600 bg-clip-text text-transparent">Across Industries</span>
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                    Join thousands of teams who have revolutionized their document workflow with measurable results and proven ROI.
+                </p>
+            </div>
+
+            <!-- Main Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-blue-100 to-indigo-100 rounded-3xl mb-6 group-hover:scale-110 transition-transform duration-300 dark:from-blue-900 dark:to-indigo-900">
+                        <svg class="w-10 h-10 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">10K+</div>
+                    <div class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Active Teams</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">Across 50+ countries</div>
+                </div>
+
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-green-100 to-emerald-100 rounded-3xl mb-6 group-hover:scale-110 transition-transform duration-300 dark:from-green-900 dark:to-emerald-900">
+                        <svg class="w-10 h-10 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent mb-2">5M+</div>
+                    <div class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Documents Managed</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">Processing 50TB+ daily</div>
+                </div>
+
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-yellow-100 to-amber-100 rounded-3xl mb-6 group-hover:scale-110 transition-transform duration-300 dark:from-yellow-900 dark:to-amber-900">
+                        <svg class="w-10 h-10 text-yellow-600 dark:text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-yellow-600 to-amber-600 bg-clip-text text-transparent mb-2">99.9%</div>
+                    <div class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Uptime SLA</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">Enterprise-grade reliability</div>
+                </div>
+
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-orange-100 to-red-100 rounded-3xl mb-6 group-hover:scale-110 transition-transform duration-300 dark:from-orange-900 dark:to-red-900">
+                        <svg class="w-10 h-10 text-orange-600 dark:text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent mb-2">24/7</div>
+                    <div class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Expert Support</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">Global support team</div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics Infographic -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                <!-- Performance Chart -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900 rounded-3xl p-8" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Performance Impact</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700 dark:text-gray-300 font-medium">Document Retrieval Speed</span>
+                            <span class="text-green-600 dark:text-green-400 font-bold">+80%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-green-400 to-green-600 h-3 rounded-full" style="width: 80%"></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700 dark:text-gray-300 font-medium">Storage Efficiency</span>
+                            <span class="text-blue-600 dark:text-blue-400 font-bold">+65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-blue-400 to-blue-600 h-3 rounded-full" style="width: 65%"></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700 dark:text-gray-300 font-medium">Team Collaboration</span>
+                            <span class="text-purple-600 dark:text-purple-400 font-bold">+90%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-yellow-400 to-yellow-600 h-3 rounded-full" style="width: 90%"></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700 dark:text-gray-300 font-medium">Compliance Score</span>
+                            <span class="text-indigo-600 dark:text-indigo-400 font-bold">+95%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-indigo-400 to-indigo-600 h-3 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROI Calculator -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900 dark:to-emerald-900 rounded-3xl p-8" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">ROI Calculator</h3>
+                    <div class="space-y-6">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-green-600 dark:text-green-400 mb-2">312%</div>
+                            <div class="text-gray-700 dark:text-gray-300">Average ROI in 12 months</div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center p-4 bg-white dark:bg-gray-800 rounded-xl">
+                                <div class="text-2xl font-bold text-gray-900 dark:text-white">$2.4M</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Cost Savings</div>
+                            </div>
+                            <div class="text-center p-4 bg-white dark:bg-gray-800 rounded-xl">
+                                <div class="text-2xl font-bold text-gray-900 dark:text-white">40hrs</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">Time Saved/Week</div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700 dark:text-gray-300">Reduced Manual Work</span>
+                                <span class="font-bold text-green-600 dark:text-green-400">-75%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700 dark:text-gray-300">Faster Onboarding</span>
+                                <span class="font-bold text-blue-600 dark:text-blue-400">-60%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700 dark:text-gray-300">Error Reduction</span>
+                                <span class="font-bold text-yellow-600 dark:text-yellow-400">-85%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industry Breakdown -->
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-8" data-aos="fade-up">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">Industry Adoption</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <div class="text-lg font-bold text-gray-900 dark:text-white">35%</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Healthcare</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-8 h-8 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="text-lg font-bold text-gray-900 dark:text-white">28%</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Finance</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-100 dark:bg-yellow-900 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-8 h-8 text-yellow-600 dark:text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l-3-3m3 3l3-3" />
+                            </svg>
+                        </div>
+                        <div class="text-lg font-bold text-gray-900 dark:text-white">18%</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Legal</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-8 h-8 text-orange-600 dark:text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                        </div>
+                        <div class="text-lg font-bold text-gray-900 dark:text-white">12%</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Education</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-8 h-8 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
+                        </div>
+                        <div class="text-lg font-bold text-gray-900 dark:text-white">5%</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Research</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-indigo-100 dark:bg-indigo-900 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-8 h-8 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <div class="text-lg font-bold text-gray-900 dark:text-white">2%</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Others</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Features Section -->
+<section class="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-800 dark:to-gray-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-4xl mx-auto mb-16">
+      <div
+        class="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 text-blue-800 text-sm font-medium mb-6 dark:bg-blue-900 dark:text-blue-200">
+        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd"
+            d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"
+            clip-rule="evenodd" />
+        </svg>
+        Powerful Features
+      </div>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white">
+        Everything You Need for
+        <span class="bg-gradient-to-r from-blue-600 to-yellow-600 bg-clip-text text-transparent">Document
+          Excellence</span>
+      </h2>
+      <p class="mt-6 text-xl text-gray-600 dark:text-gray-300">
+        Streamline your workflow with enterprise-grade features designed for modern teams who demand security,
+        efficiency, and collaboration.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Feature 1: AI-Powered Organization -->
+      <div
+        class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-blue-200 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-blue-600">
+        <div
+          class="w-16 h-16 rounded-2xl bg-gradient-to-r from-blue-100 to-indigo-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 dark:from-blue-900 dark:to-indigo-900">
+          <svg class="h-8 w-8 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-gray-900 dark:text-white">AI-Powered Organization</h3>
+        <p class="mt-4 text-gray-600 dark:text-gray-300">
+          Intelligent auto-categorization, smart tagging, and content analysis to organize your documents automatically.
+        </p>
+        <div class="mt-6 flex items-center text-blue-600 dark:text-blue-400 font-medium">
+          <span>Learn more</span>
+          <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Feature 2: Enterprise Security -->
+      <div
+        class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-green-200 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-green-600">
+        <div
+          class="w-16 h-16 rounded-2xl bg-gradient-to-r from-green-100 to-emerald-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 dark:from-green-900 dark:to-emerald-900">
+          <svg class="h-8 w-8 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-gray-900 dark:text-white">Enterprise Security</h3>
+        <p class="mt-4 text-gray-600 dark:text-gray-300">
+          Bank-level encryption, role-based access control, and comprehensive audit trails for complete compliance.
+        </p>
+        <div class="mt-6 flex items-center text-green-600 dark:text-green-400 font-medium">
+          <span>Learn more</span>
+          <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Feature 3: Real-time Collaboration -->
+      <div
+        class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-yellow-200 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-yellow-600">
+        <div
+          class="w-16 h-16 rounded-2xl bg-gradient-to-r from-yellow-100 to-amber-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 dark:from-yellow-900 dark:to-amber-900">
+          <svg class="h-8 w-8 text-yellow-600 dark:text-yellow-400" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-gray-900 dark:text-white">Real-time Collaboration</h3>
+        <p class="mt-4 text-gray-600 dark:text-gray-300">
+          Seamless team collaboration with live editing, comments, version control, and instant notifications.
+        </p>
+        <div class="mt-6 flex items-center text-yellow-600 dark:text-yellow-400 font-medium">
+          <span>Learn more</span>
+          <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Feature 4: Advanced Search -->
+      <div
+        class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-yellow-200 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-yellow-600">
+        <div
+          class="w-16 h-16 rounded-2xl bg-gradient-to-r from-yellow-100 to-orange-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 dark:from-yellow-900 dark:to-orange-900">
+          <svg class="h-8 w-8 text-yellow-600 dark:text-yellow-400" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-gray-900 dark:text-white">Intelligent Search</h3>
+        <p class="mt-4 text-gray-600 dark:text-gray-300">
+          Find anything instantly with full-text search, smart filters, and AI-powered content recognition across all
+          file types.
+        </p>
+        <div class="mt-6 flex items-center text-yellow-600 dark:text-yellow-400 font-medium">
+          <span>Learn more</span>
+          <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Feature 5: Workflow Automation -->
+      <div
+        class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-indigo-200 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-indigo-600">
+        <div
+          class="w-16 h-16 rounded-2xl bg-gradient-to-r from-indigo-100 to-blue-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 dark:from-indigo-900 dark:to-blue-900">
+          <svg class="h-8 w-8 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-gray-900 dark:text-white">Workflow Automation</h3>
+        <p class="mt-4 text-gray-600 dark:text-gray-300">
+          Automate document approval processes, notifications, and routing with customizable workflows and triggers.
+        </p>
+        <div class="mt-6 flex items-center text-indigo-600 dark:text-indigo-400 font-medium">
+          <span>Learn more</span>
+          <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Feature 6: Analytics & Insights -->
+      <div
+        class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-red-200 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-red-600">
+        <div
+          class="w-16 h-16 rounded-2xl bg-gradient-to-r from-red-100 to-pink-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 dark:from-red-900 dark:to-pink-900">
+          <svg class="h-8 w-8 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold text-gray-900 dark:text-white">Analytics & Insights</h3>
+        <p class="mt-4 text-gray-600 dark:text-gray-300">
+          Comprehensive reporting on document usage, team productivity, and system performance with actionable insights.
+        </p>
+        <div class="mt-6 flex items-center text-red-600 dark:text-red-400 font-medium">
+          <span>Learn more</span>
+          <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial Section -->
+<section class="py-20 bg-gradient-to-r from-primary-500 to-primary-700 dark:from-primary-700 dark:to-primary-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">Trusted by Industry Leaders</h2>
+      <p class="mt-4 text-xl text-primary-100 max-w-3xl mx-auto dark:text-primary-200">
+        Join thousands of teams who have transformed their document management workflow.
+      </p>
+    </div>
+
+    <div class="mt-16">
+      <div class="bg-white rounded-2xl shadow-xl p-8 max-w-4xl mx-auto dark:bg-gray-800">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <img class="h-16 w-16 rounded-full"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+              alt="">
+          </div>
+          <div class="ml-6">
+            <div class="text-lg font-bold text-gray-900 dark:text-white">Michael Rodriguez</div>
+            <div class="text-primary-600 dark:text-primary-400">CTO, TechInnovate Inc.</div>
+          </div>
+        </div>
+        <div class="mt-6">
+          <p class="text-xl text-gray-600 italic dark:text-gray-300">
+            "EDMS has completely transformed how our 200+ person team manages documents. We've reduced document
+            retrieval time by 80% and improved compliance significantly. The intuitive interface made adoption seamless
+            across all departments."
+          </p>
+        </div>
+        <div class="mt-8 flex items-center">
+          <div class="flex">
+            <!-- Active stars -->
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+          </div>
+          <div class="ml-4 text-gray-600 dark:text-gray-400">5/5 Stars</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Enhanced CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-blue-900 via-yellow-900 to-indigo-900 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-blue-600 to-yellow-600 transform rotate-12 scale-150"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+            <div class="inline-flex items-center px-4 py-2 rounded-full bg-white bg-opacity-20 text-white text-sm font-medium mb-8">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                Ready to Get Started?
+            </div>
+            
+            <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-6">
+                Transform Your Document
+                <span class="block bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">Workflow Today</span>
+            </h2>
+            
+            <p class="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto mb-12 leading-relaxed">
+                Join thousands of teams who have revolutionized their document management with EDMS. 
+                Start your free trial today and experience the difference.
+            </p>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center gap-6 mb-12">
+                <a href="{% url 'account_signup' %}" class="group px-10 py-5 border border-transparent text-lg font-semibold rounded-2xl text-blue-900 bg-white hover:bg-gray-100 shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 transition-all duration-300 text-center">
+                    <span class="flex items-center justify-center">
+                        Start Free 14-Day Trial
+                        <svg class="ml-3 w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+                <a href="#demo" class="px-10 py-5 border-2 border-white text-lg font-semibold rounded-2xl text-white bg-transparent hover:bg-white hover:text-blue-900 shadow-xl hover:shadow-2xl transition-all duration-300 text-center">
+                    Watch Demo Video
+                </a>
+            </div>
+            
+            <!-- Trust Indicators -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="flex items-center justify-center text-white">
+                    <svg class="w-6 h-6 mr-3 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>No credit card required</span>
+                </div>
+                <div class="flex items-center justify-center text-white">
+                    <svg class="w-6 h-6 mr-3 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>14-day free trial</span>
+                </div>
+                <div class="flex items-center justify-center text-white">
+                    <svg class="w-6 h-6 mr-3 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Cancel anytime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    {% include 'components/footer_homepage.html' %}
+
+    <!-- Scripts -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-counter]');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-counter'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 16);
+            });
+        }
+
+        // Trigger counter animation when stats section is visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        const statsSection = document.getElementById('stats');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+    </script>
+</body>
+</html>

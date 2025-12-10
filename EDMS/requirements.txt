@@ -1,0 +1,22 @@
+# Core Django dependencies
+Django>=4.2.0,<5.0.0
+djangorestframework>=3.14.0
+django-filter>=23.0
+
+# Database
+psycopg2-binary>=2.9.0
+
+# Cache and Session Storage - Using Django's built-in database cache
+
+# Search Engine - Using Django ORM and PostgreSQL full-text search
+
+# File Processing
+Pillow>=9.5.0
+
+# Security
+django-cors-headers>=4.0.0
+
+# Development dependencies
+python-decouple>=3.8
+
+django-allauth>=0.57.0

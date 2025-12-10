@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - EDMS{% endblock %}
+
+{% block page_header %}
+<div class="mb-8">
+    <h1 class="text-2xl font-bold text-gray-900">User Profile</h1>
+    <p class="mt-1 text-sm text-gray-600">Manage your account settings and preferences</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- Profile Picture -->
+        <div class="lg:col-span-1">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        {% if user.userprofile.avatar %}
+                            <img class="mx-auto h-32 w-32 rounded-full" src="{{ user.userprofile.avatar.url }}" alt="{{ user.get_full_name }}">
+                        {% else %}
+                            <span class="mx-auto h-32 w-32 rounded-full bg-gray-300 flex items-center justify-center">
+                                <svg class="h-16 w-16 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg>
+                            </span>
+                        {% endif %}
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">{{ user.get_full_name|default:user.username }}</h3>
+                    <p class="text-sm text-gray-500">{{ user.department|default:"No Department" }}</p>
+                    <p class="text-sm text-gray-500">{{ user.get_role_display|default:"User" }}</p>
+                    
+                    <div class="mt-4">
+                        <button type="button" class="btn-secondary" onclick="document.getElementById('avatar-upload').click()">
+                            Change Photo
+                        </button>
+                        <form id="avatar-form" method="post" enctype="multipart/form-data" class="hidden">
+                            {% csrf_token %}
+                            <input type="file" id="avatar-upload" name="avatar" accept="image/*" onchange="document.getElementById('avatar-form').submit()">
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Security Settings Card -->
+            <div class="card mt-6">
+                <div class="card-header">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Security</h3>
+                </div>
+                <div class="card-body">
+                    <div class="space-y-4">
+                        <a href="{% url 'users:password_change' %}" class="btn-secondary w-full text-center">
+                            Change Password
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Information -->
+        <div class="lg:col-span-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Profile Information</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">First Name</label>
+                                <input type="text" name="first_name" value="{{ user.first_name }}" class="form-input mt-1">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Last Name</label>
+                                <input type="text" name="last_name" value="{{ user.last_name }}" class="form-input mt-1">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" name="email" value="{{ user.email }}" class="form-input mt-1">
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium text-gray-700">Department</label>
+                            <input type="text" name="department" value="{{ user.department }}" class="form-input mt-1">
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

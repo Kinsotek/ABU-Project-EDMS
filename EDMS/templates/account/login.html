@@ -1,0 +1,144 @@
+{% extends "account/base.html" %}
+
+{% load i18n %}
+{% load account socialaccount %}
+
+{% block head_title %}{% trans "Sign In" %}{% endblock %}
+
+{% block account_content %}
+
+<div class="bg-white dark:bg-gray-800 shadow rounded-lg p-8">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            {% trans "Sign In" %}
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300">
+            {% trans "Sign in to your account to continue" %}
+        </p>
+    </div>
+
+    {% get_providers as socialaccount_providers %}
+
+    {% if socialaccount_providers %}
+        <div class="mb-6">
+            <p class="text-center text-gray-600 dark:text-gray-300 mb-4">
+                {% trans "Or sign in with" %}
+            </p>
+            <div class="flex justify-center space-x-4">
+                {% for provider in socialaccount_providers %}
+                    <a class="btn btn-outline-secondary" 
+                       href="{% provider_login_url provider.id %}"
+                       title="{{ provider.name }}">
+                        {{ provider.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="relative my-6">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300 dark:border-gray-600"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+                <span class="px-2 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+                    {% trans "Or continue with" %}
+                </span>
+            </div>
+        </div>
+    {% endif %}
+
+    <form class="space-y-6" method="post" action="{% url 'account_login' %}">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div class="rounded-md bg-red-50 dark:bg-red-900 p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-red-800 dark:text-red-200">
+                            {% trans "Error" %}
+                        </h3>
+                        <div class="mt-2 text-sm text-red-700 dark:text-red-300">
+                            {{ form.non_field_errors }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div>
+            <label for="{{ form.login.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                {% trans "Username or Email" %}
+            </label>
+            <div class="mt-1">
+                <input id="{{ form.login.id_for_label }}" 
+                       name="{{ form.login.html_name }}" 
+                       type="text" 
+                       class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                       required>
+            </div>
+            {% if form.login.errors %}
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.login.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="{{ form.password.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                {% trans "Password" %}
+            </label>
+            <div class="mt-1">
+                <input id="{{ form.password.id_for_label }}" 
+                       name="{{ form.password.html_name }}" 
+                       type="password" 
+                       class="block w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                       required>
+            </div>
+            {% if form.password.errors %}
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.password.errors }}</p>
+            {% endif %}
+        </div>
+
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <input id="{{ form.remember.id_for_label }}" 
+                       name="{{ form.remember.html_name }}" 
+                       type="checkbox" 
+                       class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                <label for="{{ form.remember.id_for_label }}" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                    {% trans "Remember me" %}
+                </label>
+            </div>
+
+            <div class="text-sm">
+                <a href="{% url 'account_reset_password' %}" class="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
+                    {% trans "Forgot password?" %}
+                </a>
+            </div>
+        </div>
+
+        {% if redirect_field_value %}
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+        {% endif %}
+
+        <div>
+            <button type="submit" 
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600">
+                {% trans "Sign In" %}
+            </button>
+        </div>
+    </form>
+
+    <div class="mt-6 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+            {% trans "Don't have an account?" %}
+            <a href="{% url 'account_signup' %}" class="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">
+                {% trans "Sign up" %}
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

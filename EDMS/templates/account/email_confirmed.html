@@ -1,0 +1,28 @@
+{% extends "account/base.html" %}
+
+{% load i18n %}
+{% load account %}
+
+{% block head_title %}{% trans "Confirm E-mail Address" %}{% endblock %}
+
+{% block account_content %}
+<div class="bg-white dark:bg-gray-800 shadow rounded-lg p-8">
+    <div class="text-center">
+        <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 dark:bg-green-900">
+            <svg class="h-8 w-8 text-green-600 dark:text-green-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+        
+        <h2 class="mt-4 text-3xl font-bold text-gray-900 dark:text-white">
+            {% trans "Confirm E-mail Address" %}
+        </h2>
+        
+        {% user_display email_address.user as user_display %}
+        
+        <p class="mt-2 text-gray-600 dark:text-gray-300">
+            {% blocktrans with email_address.email as email %}You have confirmed that <a href="mailto:{{ email }}" class="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300">{{ email }}</a> is an e-mail address for user {{ user_display }}.{% endblocktrans %}
+        </p>
+    </div>
+</div>
+{% endblock %}
